@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TeamSync | Availability Tracker</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">T</div>
+                <span>TeamSync</span>
+            </div>
+
+            <div class="sidebar-label">WORKSPACE</div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-link active">
+                    <span>▦</span>
+                    Dashboard
+                </a>
+
+                <a href="#team-section" class="nav-link">
+                    <span>♙</span>
+                    Team Members
+                </a>
+
+                <a href="#overview" class="nav-link">
+                    <span>◷</span>
+                    Overview
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="help-card">
+                    <div class="help-icon">✦</div>
+                    <h4>Stay connected!</h4>
+                    <p>Keep your availability updated so your team knows when you're ready to collaborate.</p>
+                </div>
+
+                <div class="sidebar-footer">
+                    <div class="footer-avatar">TS</div>
+                    <div>
+                        <strong>Team Workspace</strong>
+                        <small>Availability Manager</small>
+                    </div>
+                </div>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Topbar -->
+            <header class="topbar">
+
+                <div>
+                    <span class="breadcrumb">Workspace / Dashboard</span>
+                    <h2>Team Dashboard</h2>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="live-indicator">
+                        <span class="live-dot"></span>
+                        Live Workspace
+                    </div>
+
+                    <div class="top-avatar">TS</div>
+                </div>
+
+            </header>
+
+
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+
+                <div class="welcome-text">
+                    <span class="welcome-tag">TEAM MANAGEMENT</span>
+
+                    <h1>Know who's <span>available.</span></h1>
+
+                    <p>
+                        Stay in sync with your team. Track availability
+                        and collaborate better, all in one place.
+                    </p>
+                </div>
+
+                <div class="welcome-decoration">
+                    <div class="decoration-circle circle-one"></div>
+                    <div class="decoration-circle circle-two"></div>
+                    <div class="decoration-content">
+                        <span>✦</span>
+                        <p>Better<br>together.</p>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- Statistics -->
+            <section class="stats-grid" id="overview">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Members</span>
+                        <div class="stat-icon purple-icon">♙</div>
+                    </div>
+
+                    <h2 id="totalCount">0</h2>
+                    <p>Registered team members</p>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Available</span>
+                        <div class="stat-icon green-icon">✓</div>
+                    </div>
+
+                    <h2 id="availableCount">0</h2>
+                    <p>Ready to collaborate</p>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Unavailable</span>
+                        <div class="stat-icon red-icon">◷</div>
+                    </div>
+
+                    <h2 id="unavailableCount">0</h2>
+                    <p>Currently away</p>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Availability Rate</span>
+                        <div class="stat-icon blue-icon">↗</div>
+                    </div>
+
+                    <h2 id="availabilityRate">0%</h2>
+                    <p>Team availability percentage</p>
+                </div>
+
+            </section>
+
+
+            <!-- Team Section -->
+            <section class="team-section" id="team-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-tag">YOUR PEOPLE</span>
+                        <h2>Team Members</h2>
+                        <p>Manage and monitor your team's current status.</p>
+                    </div>
+
+                    <div class="member-count" id="memberLabel">
+                        0 Members
+                    </div>
+
+                </div>
+
+
+                <!-- Search and Filter -->
+                <div class="toolbar">
+
+                    <div class="search-box">
+                        <span>⌕</span>
+
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search team members..."
+                        >
+                    </div>
+
+                    <select id="filterSelect">
+                        <option value="all">All Members</option>
+                        <option value="available">Available</option>
+                        <option value="unavailable">Unavailable</option>
+                    </select>
+
+                </div>
+
+
+                <!-- Team Member Cards -->
+                <div class="team-grid" id="teamGrid">
+
+                    <div class="loading-state">
+                        <div class="loader"></div>
+                        <p>Loading your team members...</p>
+                    </div>
+
+                </div>
+
+                <div id="emptyState" class="empty-state" hidden>
+                    <div>⌕</div>
+                    <h3>No members found</h3>
+                    <p>Try changing your search or filter.</p>
+                </div>
+
+            </section>
+
+
+            <!-- Footer -->
+            <footer class="main-footer">
+                <p>© 2026 TeamSync. Built for better teamwork.</p>
+                <span>Designed with care ✦</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
